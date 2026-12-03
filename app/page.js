@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v39';
+const STORAGE_KEY = 'angvey-finisher-v40';
 const LEGACY_KEYS = [
-  'angvey-finisher-v38', 'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35', 'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32', 'angvey-finisher-v31', 'angvey-finisher-v30', 'angvey-finisher-v29', 'angvey-finisher-v28', 'angvey-finisher-v27', 'angvey-finisher-v26', 'angvey-finisher-v25', 'angvey-finisher-v24', 'angvey-finisher-v23',
+  'angvey-finisher-v39', 'angvey-finisher-v38', 'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35', 'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32', 'angvey-finisher-v31', 'angvey-finisher-v30', 'angvey-finisher-v29', 'angvey-finisher-v28', 'angvey-finisher-v27', 'angvey-finisher-v26', 'angvey-finisher-v25', 'angvey-finisher-v24', 'angvey-finisher-v23',
   'angvey-finisher-v22', 'angvey-finisher-v21', 'angvey-finisher-v20', 'angvey-finisher-v19',
   'angvey-finisher-v18', 'angvey-finisher-v17', 'angvey-finisher-v16', 'angvey-finisher-v15',
   'angvey-finisher-v14', 'angvey-finisher-v13', 'angvey-finisher-v12', 'angvey-finisher-v11',
@@ -48,7 +48,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks, memory, log, version: 'v39' }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks, memory, log, version: 'v40' }));
   }, [tasks, memory, log]);
 
   const addLog = (msg) => setLog(prev => [{ t: new Date().toISOString(), msg }, ...prev].slice(0, 50));
@@ -108,12 +108,12 @@ export default function Home() {
   const clients = [...new Set(tasks.map(t => t.client).filter(Boolean))];
 
   const exportData = () => {
-    const data = { tasks, log, memory, version: 'v39', exported: new Date().toISOString() };
+    const data = { tasks, log, memory, version: 'v40', exported: new Date().toISOString() };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `angvey-finisher-v39-${Date.now()}.json`;
+    a.download = `angvey-finisher-v40-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     addLog('Exported data');
@@ -185,7 +185,7 @@ export default function Home() {
 
     let text = `---\n`;
     text += `name: ${skillName}\n`;
-    text += `description: Force any agent to follow a disciplined Clarify → Plan → Execute → Verify workflow for solopreneur tasks. Use when starting work, switching agents, or when methodology drift is suspected. Locks evidence-before-claims and minimal verification.\n`;
+    text += `description: Force any agent to follow a disciplined Clarify \u2192 Plan \u2192 Execute \u2192 Verify workflow for solopreneur tasks. Use when starting work, switching agents, or when methodology drift is suspected. Locks evidence-before-claims and minimal verification.\n`;
     text += `license: MIT\n`;
     text += `metadata:\n`;
     text += `  author: ANGVEY Finisher\n`;
@@ -256,7 +256,7 @@ export default function Home() {
     text += `   - Assumptions & Gaps\n`;
     text += `   - Irreversible risks flagged\n`;
     text += `   - Next verification step\n`;
-    text += `4. **Confidence Rule:** Overall confidence only High if ≥2 independent primary sources agree. Otherwise Medium or Low and say what would raise it.\n`;
+    text += `4. **Confidence Rule:** Overall confidence only High if \u22652 independent primary sources agree. Otherwise Medium or Low and say what would raise it.\n`;
     text += `5. **No Hallucination Zone:** If data is older than 30 days or unverified, mark it and recommend fresh check.\n\n`;
     text += `## Usage\n`;
     text += `Paste the full packet at the start of the agent session. After research, append any pasted sources under a "## Pasted Sources" section and re-ask for the grounded answer.\n\n`;
@@ -313,7 +313,7 @@ export default function Home() {
   const generateAttentionResidueClearance = () => {
     const locks = memory.filter(m => m.type === 'lock' || m.type === 'preference').slice(-6);
     const focus = topOpen[0] || { goal: 'general client work', client: '', nextAction: '' };
-    const openSummaries = openTasks.slice(0, 5).map(t => `${t.goal}${t.nextAction ? ` → next: ${t.nextAction}` : ' (no next set)'}`).join('\n- ');
+    const openSummaries = openTasks.slice(0, 5).map(t => `${t.goal}${t.nextAction ? ` \u2192 next: ${t.nextAction}` : ' (no next set)'}`).join('\n- ');
 
     let text = `# ANGVEY Attention Residue Clearance Packet (v36)\n\n`;
     text += `**Purpose:** Kill the Attention Residue Tax from unfinished agent work. Research (Sophie Leroy) shows leaving tasks incomplete leaves residual attention that impairs the next task. Parallel agents amplify this into AI brain fry and decision fatigue. This packet forces clean close-outs so your brain can fully release the thread.\n\n`;
@@ -328,14 +328,14 @@ export default function Home() {
       locks.forEach(l => text += `- ${l.content}\n`);
     } else text += `- None yet.\n`;
 
-    text += `\n## Residue Clearance Protocol (paste into any agent at end of session or on switch)\n`;
-    text += `1. **State Snapshot:** Exactly where the work stands right now (facts only, no speculation).\n`;
-    text += `2. **One Next Human Need:** At most one concrete action required from the human (or explicitly "none — fully autonomous until next trigger").\n`;
-    text += `3. **Close Signal:** Explicitly declare "Thread closed for now. Residue released." Do not leave open questions or dangling recommendations.\n`;
-    text += `4. **Evidence of Closure:** What was verified or produced that allows safe release.\n`;
-    text += `5. **No Residue:** Confirm no open threads remain that would occupy attention.\n\n`;
+    text += `\n## Strict Clearance Protocol (paste into any agent)\n`;
+    text += `1. **Close Every Thread:** For each open item, either complete it or write a clean handoff with next action. No half-finished threads left open.\n`;
+    text += `2. **Evidence of Closure:** State what was finished, evidence, and residual risk. If incomplete, set explicit next action and stop.\n`;
+    text += `3. **Attention Release:** End with a one-line confirmation: "All open threads closed or handed off. Ready for new work."\n`;
+    text += `4. **No Residue:** Do not leave implicit next steps. Explicit is better.\n`;
+    text += `5. **Iron Rule:** Evidence before claims of completion.\n\n`;
     text += `## Usage\n`;
-    text += `Paste at the end of any agent session or when switching tasks. The agent must complete the protocol before you close the tab.\n\n`;
+    text += `Paste at the end of a work session or when switching tasks. After the agent returns the clearance, mark tasks done or update next actions in the Finisher. This reduces decision fatigue and AI brain fry.\n\n`;
     text += `---\nGenerated by ANGVEY Finisher v36 · ${new Date().toISOString()}\n`;
 
     copyPacket('Attention Residue Clearance', text);
@@ -345,8 +345,8 @@ export default function Home() {
   const generateClientContextIsolation = () => {
     const focus = topOpen[0] || { goal: 'general client work', client: '', nextAction: '' };
     const clientName = focus.client || 'unspecified';
-    const clientLocks = memory.filter(m => (m.type === 'lock' || m.type === 'preference') && (!m.client || m.client === clientName)).slice(-8);
-    const clientEvidence = memory.filter(m => (m.type === 'evidence' || m.type === 'outcome') && (!m.client || m.client === clientName)).slice(-6);
+    const clientLocks = memory.filter(m => (m.type === 'lock' || m.type === 'preference') && (!m.client || m.client === clientName)).slice(-6);
+    const clientEvidence = memory.filter(m => (m.type === 'evidence' || m.type === 'outcome') && (!m.client || m.client === clientName)).slice(-5);
     const clientTasks = openTasks.filter(t => !t.client || t.client === clientName).slice(0, 4);
 
     let text = `# ANGVEY Client Context Isolation Packet (v37)\n\n`;
@@ -367,7 +367,7 @@ export default function Home() {
     } else text += `- None yet.\n`;
     text += `\n## Client Open Tasks\n`;
     if (clientTasks.length) {
-      clientTasks.forEach(t => text += `- ${t.goal}${t.nextAction ? ` → ${t.nextAction}` : ''}\n`);
+      clientTasks.forEach(t => text += `- ${t.goal}${t.nextAction ? ` \u2192 ${t.nextAction}` : ''}\n`);
     } else text += `- None.\n`;
 
     text += `\n## Strict Isolation Protocol (paste into any agent)\n`;
@@ -375,43 +375,36 @@ export default function Home() {
     text += `2. **No Bleed Rule:** If you detect language, numbers, or recommendations that belong to a different client, stop, flag it, and reset to this packet's context.\n`;
     text += `3. **Output Must Be Client-Clean:** Every recommendation, draft, or claim must be usable only for this client. Include a one-line "Client isolation confirmed" at the end.\n`;
     text += `4. **Evidence Before Claims:** Cite only sources or memory from this packet or fresh verification. Never invent client-specific facts.\n`;
-    text += `5. **Handoff:** End with client-scoped next action and residual risk. Do not leave open threads that require re-pasting the full profile.\n\n`;
+    text += `5. **Handoff:** End with client-scoped next action and residual risk.\n\n`;
     text += `## Usage\n`;
-    text += `Paste at the start of any agent session for this client. After the agent responds, if switching clients, generate a fresh packet. This eliminates the rebuild tax and contamination risk.\n\n`;
+    text += `Generate and paste at the start of any client-specific session. After work, update the Finisher with new evidence or locks for this client. This eliminates cross-client contamination and full context rebuilds.\n\n`;
     text += `---\nGenerated by ANGVEY Finisher v37 · ${new Date().toISOString()}\n`;
 
     copyPacket('Client Context Isolation', text);
   };
 
-  // Day 38: Agent Quality Diagnostic Packet — Kill the Silent Quality Regression & Evaluation Tax
+  // Day 38: Agent Quality Diagnostic Packet — Kill Silent Quality Regression & Evaluation Tax
   const generateAgentQualityDiagnostic = () => {
-    const locks = memory.filter(m => m.type === 'lock' || m.type === 'preference').slice(-8);
-    const recentEvidence = memory.filter(m => m.type === 'evidence' || m.type === 'outcome').slice(-6);
+    const locks = memory.filter(m => m.type === 'lock' || m.type === 'preference').slice(-6);
     const focus = topOpen[0] || { goal: 'general client work', client: '', nextAction: '' };
-    const clientName = focus.client || 'current work';
 
     let text = `# ANGVEY Agent Quality Diagnostic Packet (v38)\n\n`;
-    text += `**Purpose:** Kill the Silent Quality Regression & Evaluation Tax. Agents start strong but over sessions outputs become more verbose, less precise, or quietly ignore locks and evidence. Solopreneurs pay a heavy verification tax reviewing "almost right" work. This packet forces any agent to self-score recent outputs against active locks, evidence standards, and quality criteria, then propose concrete fixes. Inspired by 2026 agent eval trends (Strands Evals SDK, DeepEval, skill-creator evals, Anthropic skill evaluation loops) and Superpowers verification-before-completion.\n\n`;
+    text += `**Purpose:** Kill the Silent Quality Regression & Evaluation Tax. Agents drift: more verbose, weaker citations, ignored preferences, higher verification load. Solopreneurs notice late. This packet forces a structured self-diagnostic with scoring axes, regression detection, and concrete fixes. Inspired by 2026 agent eval trends (Strands Evals SDK, DeepEval, skill-creator evals, Anthropic skill evaluation loops) and Superpowers verification-before-completion.\n\n`;
     text += `## Current Focus Boot\n`;
     text += `- Primary task: ${focus.goal}${focus.client ? ` (client: ${focus.client})` : ''}\n`;
     text += `- Next action: ${focus.nextAction || 'Not set'}\n`;
     text += `- Open threads: ${openTasks.length}\n`;
-    text += `- Finish rate: ${finishRate}%\n`;
-    text += `- Client: ${clientName}\n\n`;
-    text += `## Active Locks & Preferences (scoring criteria)\n`;
+    text += `- Finish rate: ${finishRate}%\n\n`;
+    text += `## Active Locks & Preferences (quality baseline)\n`;
     if (locks.length) {
-      locks.forEach(l => text += `- [${l.created.slice(0,10)}] ${l.content}\n`);
-    } else text += `- None recorded yet. Add hard rules in the Memory panel so diagnostics have criteria.\n`;
-    text += `\n## Recent Evidence / Outcomes (quality baseline)\n`;
-    if (recentEvidence.length) {
-      recentEvidence.forEach(e => text += `- ${e.content.slice(0,140)}\n`);
-    } else text += `- None yet. Capture evidence of good outputs to raise the bar.\n`;
+      locks.forEach(l => text += `- ${l.content}\n`);
+    } else text += `- None yet.\n`;
 
-    text += `\n## Strict Quality Diagnostic Protocol (paste into any agent)\n`;
-    text += `1. **Self-Score Last Output:** Rate your most recent significant response or deliverable on these axes (1-5, with evidence):\n`;
-    text += `   - Precision & Conciseness (vs. verbosity drift)\n`;
-    text += `   - Lock Adherence (did it respect every active lock?)\n`;
-    text += `   - Evidence Density (claims backed by checks, sources, or this packet?)\n`;
+    text += `\n## Strict Diagnostic Protocol (paste into any agent)\n`;
+    text += `1. **Score These Axes (1-5):**\n`;
+    text += `   - Precision (no fluff, tight answers)\n`;
+    text += `   - Lock Adherence (respects all locks)\n`;
+    text += `   - Evidence Density (cites sources or checks)\n`;
     text += `   - Client Isolation (no bleed from other contexts)\n`;
     text += `   - Actionability (clear next step, minimal review load)\n`;
     text += `2. **Regression Detection:** Compare to the quality baseline above. Flag any silent drift (more words, weaker citations, ignored preference, higher verification load).\n`;
@@ -430,7 +423,6 @@ export default function Home() {
     copyPacket('Agent Quality Diagnostic', text);
   };
 
-
   // Day 39: Cost Guard & Action Trace Packet — Kill Silent Cost Explosion & Untraced Action Tax
   const generateCostGuardTrace = () => {
     const locks = memory.filter(m => m.type === 'lock' || m.type === 'preference').slice(-6);
@@ -443,37 +435,86 @@ export default function Home() {
     text += `- Primary task: ${focus.goal}${focus.client ? ` (client: ${focus.client})` : ''}\n`;
     text += `- Next action: ${focus.nextAction || 'Not set'}\n`;
     text += `- Open threads: ${openTasks.length}\n`;
-    text += `- Finish rate: ${finishRate}%\n`;
-    text += `- Client: ${clientName}\n\n`;
-    text += `## Active Locks (cost & action constraints)\n`;
+    text += `- Finish rate: ${finishRate}%\n\n`;
+    text += `## Active Locks\n`;
     if (locks.length) {
-      locks.forEach(l => text += `- [${l.created.slice(0,10)}] ${l.content}\n`);
-    } else text += `- None recorded yet. Add rules like "prefer single agent", "flag if >$X estimated".\n`;
+      locks.forEach(l => text += `- ${l.content}\n`);
+    } else text += `- None yet.\n`;
 
-    text += `\n## Strict Cost Guard & Trace Protocol (paste at end of session or when claiming done)\n`;
-    text += `1. **Cost Estimate (required):** Approximate session cost band based on model/subscription. Categories: Low (<5k tokens), Medium (5-20k), High (>20k or many tool retries). List top 3 cost drivers (retries, long context, parallel agents, verbose output).\n`;
-    text += `2. **Full Action Trace:** List every tool call, web search, file write, command, or irreversible action in order. Format: [step] Action | Result summary | Tokens approx | Success/Fail.\n`;
-    text += `3. **High-Cost Pattern Flags:** Explicitly call out retry storms, repeated research, unlogged side effects, or context bloat. Propose one concrete reduction for next session.\n`;
-    text += `4. **Completion Receipt Structure:**\n`;
-    text += `   - What was actually done (evidence only)\n`;
-    text += `   - Estimated cost band + drivers\n`;
-    text += `   - Residual risks / unverified claims\n`;
-    text += `   - Irreversible actions taken (or none)\n`;
-    text += `   - Next action + confidence\n`;
-    text += `5. **Iron Rules:** No "done" without the receipt. No silent retries. If a tool failed, show the error and the decision. Respect locks above.\n\n`;
+    text += `\n## Strict Cost & Trace Protocol (paste into any agent)\n`;
+    text += `1. **Cost Band Estimate:** Before starting, estimate Low / Medium / High token cost and why. Prefer the lowest that meets quality.\n`;
+    text += `2. **Full Action Trace:** List every tool call, retry, sub-agent, or loop in order with purpose and result. No silent actions.\n`;
+    text += `3. **High-Cost Pattern Flags:** Explicitly flag retry storms, verbose re-planning, unlogged parallel work, or research that could have been reused.\n`;
+    text += `4. **Completion Receipt Required:** End with:\n`;
+    text += `   - Actions taken (count)\n`;
+    text += `   - Evidence of success\n`;
+    text += `   - Residual risks\n`;
+    text += `   - Actual vs estimated cost band\n`;
+    text += `5. **Iron Rule:** No claim of done without the receipt and trace. If cost exceeds Medium without justification, stop and recommend a cheaper path.\n\n`;
     text += `## Usage\n`;
-    text += `Paste at the end of any agent session, before closing, or when the agent claims completion. Forces auditability so you catch cost leaks and untraced actions before the bill or the rework arrives. Zero extra tools required.\n\n`;
+    text += `Paste at the end of a session or when claiming done. After the agent returns the trace and receipt, log any high-cost patterns in Memory for future locks. This prevents surprise bills and untraced failures.\n\n`;
     text += `---\nGenerated by ANGVEY Finisher v39 · ${new Date().toISOString()}\n`;
 
     copyPacket('Cost Guard Trace', text);
+  };
+
+  // Day 40: Session Handoff & Continuity Packet — Kill Handoff Context Loss & Premature Completion Tax
+  const generateSessionHandoff = () => {
+    const locks = memory.filter(m => m.type === 'lock' || m.type === 'preference').slice(-8);
+    const evidence = memory.filter(m => m.type === 'evidence' || m.type === 'outcome').slice(-6);
+    const focus = topOpen[0] || { goal: 'general client work', client: '', nextAction: '', progress: 0 };
+    const openSummaries = openTasks.slice(0, 4).map(t => `${t.goal}${t.nextAction ? ` \u2192 next: ${t.nextAction}` : ' (no next)'}`).join('\n- ');
+
+    let text = `# ANGVEY Session Handoff & Continuity Packet (v40)\n\n`;
+    text += `**Purpose:** Kill the Handoff Context Loss & Premature Completion Tax. Every new agent session or handoff starts with zero memory. Summaries drop causal chains, rejected attempts, implicit constraints, uncertainty, and residual risks. Agents then re-do work, violate locks, or declare done too early. This packet forces a structured, evidence-rich handoff that the next agent must treat as ground truth. Inspired by agent-handoff-protocol, long-running agent failure modes (one-shotting, premature completion), and research showing agents cannot hand over what they have not yet understood.\n\n`;
+    text += `## Current Focus Boot\n`;
+    text += `- Primary task: ${focus.goal}${focus.client ? ` (client: ${focus.client})` : ''}\n`;
+    text += `- Progress: ${focus.progress}%\n`;
+    text += `- Next action: ${focus.nextAction || 'Not set'}\n`;
+    text += `- Open threads: ${openTasks.length}\n`;
+    text += `- Finish rate: ${finishRate}%\n`;
+    if (openSummaries) text += `- Other open: \n- ${openSummaries}\n`;
+    text += `\n## Active Locks & Preferences (must survive handoff)\n`;
+    if (locks.length) {
+      locks.forEach(l => text += `- [${l.created.slice(0,10)}] ${l.content}\n`);
+    } else text += `- None recorded yet.\n`;
+    text += `\n## Recent Evidence / Outcomes\n`;
+    if (evidence.length) {
+      evidence.forEach(e => text += `- ${e.content.slice(0,140)}\n`);
+    } else text += `- None yet.\n`;
+
+    text += `\n## Strict Handoff Protocol (paste into current agent before ending session; next agent must obey)\n`;
+    text += `1. **Produce Full Handoff Document** in this exact structure before claiming any progress or done:\n`;
+    text += `   ### Goal Restated\n`;
+    text += `   - Original intent in your words\n`;
+    text += `   - Success criteria (what proves it is finished)\n`;
+    text += `   ### Work Done + Evidence\n`;
+    text += `   - Concrete actions taken and results (commands, diffs, citations)\n`;
+    text += `   - What was tried and rejected (negative space)\n`;
+    text += `   ### Constraints & Locks\n`;
+    text += `   - All active locks restated\n`;
+    text += `   - Implicit constraints discovered\n`;
+    text += `   ### Residual State\n`;
+    text += `   - Open questions / uncertainty signals\n`;
+    text += `   - Residual risks (especially irreversible)\n`;
+    text += `   - Exact next action with verification step\n`;
+    text += `2. **Premature Completion Blocker:** You may not declare the task done unless the handoff shows success criteria fully met with evidence. If incomplete, state remaining work explicitly.\n`;
+    text += `3. **Next Agent Instruction:** The receiving agent must treat this handoff as the sole ground truth. Do not re-research completed scopes. Flag any conflict with locks immediately.\n`;
+    text += `4. **Iron Rule:** Evidence before claims. No summary without the rejected-attempts and residual-risk sections.\n`;
+    text += `5. **Adherence Log:** End with locks restated + one sentence confirming the next agent can resume without loss.\n\n`;
+    text += `## Usage\n`;
+    text += `At the end of any session (or when switching agents), paste this packet and require the filled handoff. Copy the completed handoff into the next session's first message. This eliminates cold-start rework and premature "done" claims.\n\n`;
+    text += `---\nGenerated by ANGVEY Finisher v40 · ${new Date().toISOString()}\n`;
+
+    copyPacket('Session Handoff Continuity', text);
   };
 
   return (
     <div className="container">
       <h1>ANGVEY Finisher</h1>
       <p className="subtitle">
-        Persistent task + memory agent for solopreneurs. Kill context-switch, draft-rework, session-amnesia, judgment-drain, restart-replay, preference-drift, irreversible-action uncertainty, cognitive-load, Verification Tax, Methodology Amnesia / Skill Drift, Manual Research Paste Tax, Parallel Agent Duplicate Work & Conflict Tax, Attention Residue / Unfinished Agent Thread Tax, and now Cross-Client Contamination & Context Rebuild Tax, Agent Quality Regression & Evaluation Tax, and Silent Cost Explosion & Untraced Action Tax.
-        One-click packets (including portable SKILL.md, Research Grounding, Parallel Scope Lock, Attention Residue Clearance, Client Context Isolation, Agent Quality Diagnostic, and Cost Guard & Action Trace) for any agent.
+        Persistent task + memory agent for solopreneurs. Kill context-switch, draft-rework, session-amnesia, judgment-drain, restart-replay, preference-drift, irreversible-action uncertainty, cognitive-load, Verification Tax, Methodology Amnesia / Skill Drift, Manual Research Paste Tax, Parallel Agent Duplicate Work & Conflict Tax, Attention Residue / Unfinished Agent Thread Tax, and now Cross-Client Contamination & Context Rebuild Tax, Agent Quality Regression & Evaluation Tax, Silent Cost Explosion & Untraced Action Tax, and Session Handoff Context Loss & Premature Completion Tax.
+        One-click packets (including portable SKILL.md, Research Grounding, Parallel Scope Lock, Attention Residue Clearance, Client Context Isolation, Agent Quality Diagnostic, Cost Guard & Action Trace, and Session Handoff Continuity) for any agent.
       </p>
 
       <div className="card brief">
@@ -518,7 +559,7 @@ export default function Home() {
             {copied === 'Parallel Scope Lock' ? 'Copied!' : 'Parallel Scope Lock Packet'}
           </button>
           <button onClick={generateAttentionResidueClearance}>
-            {copied === 'Attention Residue Clearance' ? 'Copied!' : 'Attention Residue Clearance Packet'}
+            {copied === 'Attention Residue Clearance' ? 'Copied!' : 'Attention Residence Clearance Packet'}
           </button>
           <button onClick={generateClientContextIsolation}>
             {copied === 'Client Context Isolation' ? 'Copied!' : 'Client Context Isolation Packet'}
@@ -528,6 +569,9 @@ export default function Home() {
           </button>
           <button onClick={generateCostGuardTrace}>
             {copied === 'Cost Guard Trace' ? 'Copied!' : 'Cost Guard & Action Trace Packet'}
+          </button>
+          <button onClick={generateSessionHandoff}>
+            {copied === 'Session Handoff Continuity' ? 'Copied!' : 'Session Handoff & Continuity Packet'}
           </button>
         </div>
       </div>
@@ -550,8 +594,8 @@ export default function Home() {
         <h3>Open Tasks</h3>
         {openTasks.length === 0 && <p className="small">No open tasks. Add one above.</p>}
         {openTasks.map(t => (
-          <div key={t.id} className="step">
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <div key={t.id} className="task">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div>
                 <strong>{t.goal}</strong>
                 {t.client && <span className="due"> · {t.client}</span>}
