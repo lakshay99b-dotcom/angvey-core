@@ -2,19 +2,20 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v43';
+const STORAGE_KEY = 'angvey-finisher-v44';
 const LEGACY_KEYS = [
-  'angvey-finisher-v42', 'angvey-finisher-v41', 'angvey-finisher-v40',
-  'angvey-finisher-v39', 'angvey-finisher-v38', 'angvey-finisher-v37',
-  'angvey-finisher-v36', 'angvey-finisher-v35', 'angvey-finisher-v34',
-  'angvey-finisher-v33', 'angvey-finisher-v32', 'angvey-finisher-v31',
-  'angvey-finisher-v30', 'angvey-finisher-v29', 'angvey-finisher-v28',
+  'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
+  'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
+  'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
+  'angvey-finisher-v31', 'angvey-finisher-v30', 'angvey-finisher-v29',
+  'angvey-finisher-v28',
 ];
 
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 43,
+  version: 44,
 };
 
 export default function Home() {
@@ -42,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 43,
+        version: 44,
       });
     }
   }, []);
@@ -99,7 +100,9 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'fleet') {
+    if (type === 'audit') {
+      text = `# ANGVEY Action Audit & Reversibility Packet (v44)\n\n**Purpose:** Kill the Silent Action & Irreversible Mistake Tax. As agents gain real-world action capability (Nod-style personal agents with computers/browsers, fleet agents sending emails/APIs, browser-use tools), force explicit audit trails, pre-action risk scoring, and built-in reversibility protocols. Prevent silent mistakes that compound without over-approving every step.\n\n**Generated:** ${now}\n\n## Current State Snapshot\nOpen tasks:\n${openTasks.map(t => `- [${t.prio}] ${t.text}${t.due ? ' (due ' + t.due + ')' : ''}`).join('\n') || '- None'}\n\nMemory / constraints / preferences:\n${state.memory.slice(0, 10).map(m => `- ${m.text}`).join('\n') || '- None'}\n\n## Pre-Action Risk Protocol\nBefore any external action (send, modify, delete, purchase, book, post, call API):\n1. Score risk 1-10: irreversible? high cost? client-facing? affects money/reputation?\n2. If score >=7, STOP and request explicit human approval with evidence.\n3. If 4-6, log assumption + produce reversible plan first.\n4. If <=3, proceed but emit full audit entry.\n\n## Mandatory Audit Entry (emit after every action)\n- Action taken: [exact description]\n- Timestamp: [ISO]\n- Risk score: [N]\n- Inputs used: [list]\n- Expected outcome: [one sentence]\n- Reversibility: [how to undo in <60s, or "irreversible"]\n- Evidence: [link, ID, or paste]\n\n## Reversibility Rules\n- Prefer actions with undo windows (draft emails, soft deletes, staged changes).\n- Always create a reverse plan before irreversible steps.\n- After action, immediately log the undo command or steps in memory.\n- Never chain irreversible actions without intermediate audit.\n\n## Usage\nPaste at the start of any agent session that can take real actions (Nod, browser agents, API tools, fleets). Combine with Approval Minimizer for gate rules and Cost Guard for spend limits. Update memory with new locks after significant actions.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v44\n  generated: ${now}\n`;
+    } else if (type === 'fleet') {
       text = `# ANGVEY Fleet Coordination & Conflict Preventer Packet (v43)\n\n**Purpose:** Kill the Fleet Coordination & Conflict Tax. When running parallel agents (Orca-style fleets, multi-tool workflows, or sequential agents across days), prevent duplicate work, scope collisions, incompatible outputs, and constant monitoring overhead.\n\n**Generated:** ${now}\n\n## Ownership Locks\n- Primary owner agent for this workstream: [ASSIGN]\n- Forbidden overlapping scopes: [LIST]\n- Shared resources that require explicit handoff: [LIST]\n\n## Scope Definition\nCurrent open tasks:\n${openTasks.map(t => `- [${t.prio}] ${t.text}${t.due ? ' (due ' + t.due + ')' : ''}`).join('\n') || '- None'}\n\nMemory / constraints:\n${state.memory.slice(0, 8).map(m => `- ${m.text}`).join('\n') || '- None'}\n\n## Coordination Protocol\n1. Before starting any work, declare your exclusive scope in one sentence.\n2. If any overlap is detected with existing locks, STOP and request reassignment.\n3. Produce only artifacts within your locked scope. No side effects outside it.\n4. On completion, emit a short handoff note: what was done, what is locked next, what must not be touched.\n5. Never overwrite another agent's output without explicit unlock.\n\n## Conflict Prevention Rules\n- No two agents may touch the same file, client, or research topic without a written handoff.\n- Duplicate research is forbidden; check existing memory first.\n- Output must be compatible with prior locked decisions.\n- Escalation only for true blockers, not routine coordination.\n\n## Usage\nPaste this packet at the start of every agent session in a fleet. Update locks as work progresses. Combine with Context Rot Checkpoint for long sessions.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v43\n  generated: ${now}\n`;
     } else if (type === 'rot') {
       text = `# ANGVEY Context Rot Checkpoint Packet (v42)\n\n**Purpose:** Force high-signal checkpoint and fresh session to kill Context Rot.\n\n**Boot view of current state:**\nOpen: ${openTasks.length} | Done: ${doneTasks.length} | Finish rate: ${finishRate}%\n\nLocks & decisions:\n${state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\n**Rot score protocol:** Rate current session 1-10 on repetition, ignored instructions, false confidence. If >6, mandatory fresh session.\n\n**Fresh-session mandate:** Start a new conversation. Paste only this checkpoint + the exact next task. Do not continue the old thread.\n\nGenerated: ${now}\n`;
@@ -124,14 +127,15 @@ export default function Home() {
     <div className="container">
       <h1>ANGVEY Finisher</h1>
       <p className="subtitle">
-        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, and now Fleet Coordination & Conflict Tax.
+        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, and now Silent Action & Irreversible Mistake Tax.
         Finish rate: {finishRate}% · Open: {openTasks.length} · Memory: {state.memory.length}
       </p>
 
       <div className="card brief">
         <h2>Daily Brief & One-Click Packets</h2>
-        <p className="small">Generate portable packets. Paste into any agent (Claude, Codex, Orca fleet, etc.).</p>
-        <button onClick={() => generatePacket('fleet')}>Fleet Coordination & Conflict Preventer (v43)</button>
+        <p className="small">Generate portable packets. Paste into any agent (Claude, Codex, Orca fleet, Nod, browser agents, etc.).</p>
+        <button onClick={() => generatePacket('audit')}>Action Audit & Reversibility (v44)</button>
+        <button onClick={() => generatePacket('fleet')} className="secondary" style={{ marginLeft: '0.5rem' }}>Fleet Coordination (v43)</button>
         <button onClick={() => generatePacket('rot')} className="secondary" style={{ marginLeft: '0.5rem' }}>Context Rot Checkpoint (v42)</button>
         <button onClick={() => generatePacket('approval')} className="secondary" style={{ marginLeft: '0.5rem' }}>Approval Minimizer (v41)</button>
         <button onClick={() => generatePacket('daily')} className="secondary" style={{ marginLeft: '0.5rem' }}>Daily Brief</button>
@@ -205,7 +209,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 43 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 44 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
