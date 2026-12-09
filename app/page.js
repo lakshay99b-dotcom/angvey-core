@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v45';
+const STORAGE_KEY = 'angvey-finisher-v46';
 const LEGACY_KEYS = [
-  'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 45,
+  version: 46,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 45,
+        version: 46,
       });
     }
   }, []);
@@ -100,7 +100,12 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'icm') {
+    if (type === 'composer') {
+      const taskSummary = openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 6).map(m => `- ${m.text}`).join('\n') || '- None';
+
+      text = `# ANGVEY Minimal Instruction Composer Packet (v46)\n\n**Purpose:** Kill the Prompt Bloat & Skill Collision Tax. Multiple packets and third-party skills create conflicting rules and fill the context window with meta-instructions. Produce one compact, prioritized, de-conflicted instruction set for the current work only.\n\n**Generated:** ${now}\n\n## Current Focus\nOpen tasks:\n${taskSummary}\n\nActive memory / locks:\n${memSummary}\n\n## Priority Order (highest wins on conflict)\n1. Safety & irreversibility (Action Audit rules when any external action is possible)\n2. Scope & ownership locks (Fleet / Client Isolation)\n3. Structure invariants (ICM workspace if files are touched)\n4. Decision gates (Approval Minimizer — only escalate true blockers)\n5. Context hygiene (Rot checkpoint if session feels long)\n6. Everything else is optional and subordinate\n\n## Active Layers for This Session\n- Primary goal: finish the highest-priority open task above with minimal side effects.\n- Constraints to respect: the memory locks listed.\n- If touching files: follow numbered-stage structure; do not invent new top-level folders.\n- If taking external actions: score risk first; emit audit entry after.\n- Prefer reversible steps. Log assumptions when deciding without escalation.\n\n## Conflict Resolution\n- Higher-priority layer always overrides lower ones.\n- If two rules of equal priority conflict, choose the more specific one and note the choice.\n- Never paste additional full packets after this one unless a new task requires it.\n- Keep total active instructions under ~400 words. Drop anything not required for the current task.\n\n## Protocol\n1. Declare the single next concrete outcome in the first response.\n2. Work only on that outcome.\n3. On completion, emit a one-line handoff and stop or request the next task.\n4. Update memory only with durable new locks.\n\n## Usage\nPaste this single packet at the start of the session. Do not also paste the full ICM, Audit, or Fleet packets unless this composer explicitly calls for a deeper layer. Combine with Daily Brief for status only.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v46\n  generated: ${now}\n`;
+    } else if (type === 'icm') {
       const stages = openTasks.slice(0, 6).map((t, i) => {
         const num = String(i + 1).padStart(2, '0');
         const slug = t.text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'stage';
@@ -112,29 +117,8 @@ export default function Home() {
         : '- 01-define/ — Define the next concrete outcome\n- 02-execute/ — Do the work\n- 03-verify/ — Check against acceptance criteria';
 
       const stageScaffold = stages.length
-        ? stages.map(s => `
-## ${s.num}-${s.slug}/
-CONTEXT.md:
-# ${s.text}
-Purpose: Complete this stage and produce the required artifact.
-Acceptance: [define clear done criteria]
-Inputs from prior stage: [list]
-Outputs: [files or decisions]
-
-CHECK.md:
-- [ ] Artifact exists and matches acceptance
-- [ ] No side effects outside this folder
-- [ ] Handoff note written for next stage
-`).join('\n')
-        : `
-## 01-define/
-CONTEXT.md:
-# Define next outcome
-Purpose: Turn the current open work into a clear, staged plan.
-
-CHECK.md:
-- [ ] Outcome and acceptance criteria written
-`;
+        ? stages.map(s => `\n## ${s.num}-${s.slug}/\nCONTEXT.md:\n# ${s.text}\nPurpose: Complete this stage and produce the required artifact.\nAcceptance: [define clear done criteria]\nInputs from prior stage: [list]\nOutputs: [files or decisions]\n\nCHECK.md:\n- [ ] Artifact exists and matches acceptance\n- [ ] No side effects outside this folder\n- [ ] Handoff note written for next stage\n`).join('\n')
+        : `\n## 01-define/\nCONTEXT.md:\n# Define next outcome\nPurpose: Turn the current open work into a clear, staged plan.\n\nCHECK.md:\n- [ ] Outcome and acceptance criteria written\n`;
 
       text = `# ANGVEY ICM Workspace Architect Packet (v45)\n\n**Purpose:** Kill the Structure Drift & Workspace Chaos Tax. Agents and sessions constantly invent new folder layouts, stages, and state files. Force a durable, human-readable workspace architecture where folder structure *is* the agent architecture. One agent reading the right files at the right moment replaces ad-hoc orchestration.\n\n**Generated:** ${now}\n\n## Invariants (do not break)\n1. One folder, one job. Numbered stages carry sequence.\n2. Small stable root AGENTS.md routes only — never holds content.\n3. State lives in plain markdown files inside stages. Humans and agents can open any folder and see status.\n4. Prefer extending this structure over creating parallel ones.\n5. Before creating any new top-level folder, check this packet and existing stages.\n\n## Recommended Scaffold (create or align to this)\n\nAGENTS.md (root — routing only):\n# Workspace Router\nOpen stages:\n${stageList}\n\nRules:\n- Read the relevant stage's CONTEXT.md before acting.\n- Write outputs only inside the current stage folder.\n- On completion, update CHECK.md and leave a one-line handoff.\n- Never invent a new top-level structure without explicit human approval.\n\nMemory / locks to respect:\n${state.memory.slice(0, 8).map(m => `- ${m.text}`).join('\n') || '- None'}\n\n${stageScaffold}\n\n## Protocol\n1. At session start, list existing folders and map them to the stages above.\n2. If structure is missing or drifted, create the numbered folders and CONTEXT.md / CHECK.md files first.\n3. Work only inside the current stage. Declare the stage in the first response.\n4. On stage completion, mark CHECK.md and move to the next numbered stage.\n5. Update memory with any new structural decisions.\n\n## Usage\nPaste at the start of any agent session that will touch files or produce artifacts (coding agents, research agents, personal agents with computer access). Combine with Fleet Coordination when multiple agents share the workspace and Action Audit before irreversible changes.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v45\n  generated: ${now}\n`;
     } else if (type === 'audit') {
@@ -164,14 +148,15 @@ CHECK.md:
     <div className="container">
       <h1>ANGVEY Finisher</h1>
       <p className="subtitle">
-        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, and now Structure Drift & Workspace Chaos Tax.
+        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, and now Prompt Bloat & Skill Collision Tax.
         Finish rate: {finishRate}% · Open: {openTasks.length} · Memory: {state.memory.length}
       </p>
 
       <div className="card brief">
         <h2>Daily Brief & One-Click Packets</h2>
         <p className="small">Generate portable packets. Paste into any agent (Claude, Codex, Orca fleet, Nod, browser agents, etc.).</p>
-        <button onClick={() => generatePacket('icm')}>ICM Workspace Architect (v45)</button>
+        <button onClick={() => generatePacket('composer')}>Minimal Instruction Composer (v46)</button>
+        <button onClick={() => generatePacket('icm')} className="secondary" style={{ marginLeft: '0.5rem' }}>ICM Workspace Architect (v45)</button>
         <button onClick={() => generatePacket('audit')} className="secondary" style={{ marginLeft: '0.5rem' }}>Action Audit & Reversibility (v44)</button>
         <button onClick={() => generatePacket('fleet')} className="secondary" style={{ marginLeft: '0.5rem' }}>Fleet Coordination (v43)</button>
         <button onClick={() => generatePacket('rot')} className="secondary" style={{ marginLeft: '0.5rem' }}>Context Rot Checkpoint (v42)</button>
@@ -247,7 +232,7 @@ CHECK.md:
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 45 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 46 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
