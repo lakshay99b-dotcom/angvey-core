@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v46';
+const STORAGE_KEY = 'angvey-finisher-v47';
 const LEGACY_KEYS = [
-  'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 46,
+  version: 47,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 46,
+        version: 47,
       });
     }
   }, []);
@@ -100,7 +100,12 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'composer') {
+    if (type === 'reconcile') {
+      const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
+
+      text = `# ANGVEY Parallel Outcome Reconciler Packet (v47)\n\n**Purpose:** Kill the Parallel Outcome Reconciliation Tax. Fleet tools (Orca-style worktrees, parallel agents) isolate work and prevent mid-run overwrites, but leave the human with high-tax comparison, winner selection, logical conflict resolution, and outcome locking. Subsequent agents reopen or undo the chosen result. Force explicit comparison, decision, and durable lock.\n\n**Generated:** ${now}\n\n## Current Focus\nOpen tasks:\n${taskSummary}\n\nActive locks / decisions:\n${memSummary}\n\n## Reconciliation Protocol\n1. List every parallel outcome (worktree / branch / agent output) for the current task.\n2. Score each on: acceptance criteria met, side effects, reversibility, token/cost efficiency, compatibility with existing locks.\n3. Select exactly one winner. Explicitly discard the others with one-line reasons.\n4. Emit a locked outcome note: what was chosen, why, what must never be reopened.\n5. Write the lock into memory before any further agent starts.\n6. Never merge or continue until the lock exists.\n\n## Conflict Rules\n- Textual merge conflicts are secondary. Logical and contract conflicts (different return types, assumptions, side effects) must be resolved by human choice, not auto-merge.\n- If two outcomes both meet criteria, prefer the one with fewer side effects and clearer reversibility.\n- After lock, all future agents must treat the chosen outcome as immutable unless the lock is explicitly removed.\n- Do not let an agent “improve” a locked outcome without a new reconciliation cycle.\n\n## Protocol\n1. At session start, declare whether this is a reconciliation session or a new-work session.\n2. If reconciliation: follow the steps above and stop after emitting the lock.\n3. If new work: confirm no open reconciliation is pending; respect all existing outcome locks.\n4. On completion of any parallel run, immediately generate this packet before starting the next agent.\n\n## Usage\nPaste at the start of the human review session after parallel worktrees finish, or at the start of any agent that must consume a previously parallelized result. Combine with Action Audit before irreversible merges and Minimal Instruction Composer to keep the comparison prompt tight.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v47\n  generated: ${now}\n`;
+    } else if (type === 'composer') {
       const taskSummary = openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
       const memSummary = state.memory.slice(0, 6).map(m => `- ${m.text}`).join('\n') || '- None';
 
@@ -148,14 +153,15 @@ export default function Home() {
     <div className="container">
       <h1>ANGVEY Finisher</h1>
       <p className="subtitle">
-        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, and now Prompt Bloat & Skill Collision Tax.
+        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, and now Parallel Outcome Reconciliation Tax.
         Finish rate: {finishRate}% · Open: {openTasks.length} · Memory: {state.memory.length}
       </p>
 
       <div className="card brief">
         <h2>Daily Brief & One-Click Packets</h2>
         <p className="small">Generate portable packets. Paste into any agent (Claude, Codex, Orca fleet, Nod, browser agents, etc.).</p>
-        <button onClick={() => generatePacket('composer')}>Minimal Instruction Composer (v46)</button>
+        <button onClick={() => generatePacket('reconcile')}>Parallel Outcome Reconciler (v47)</button>
+        <button onClick={() => generatePacket('composer')} className="secondary" style={{ marginLeft: '0.5rem' }}>Minimal Instruction Composer (v46)</button>
         <button onClick={() => generatePacket('icm')} className="secondary" style={{ marginLeft: '0.5rem' }}>ICM Workspace Architect (v45)</button>
         <button onClick={() => generatePacket('audit')} className="secondary" style={{ marginLeft: '0.5rem' }}>Action Audit & Reversibility (v44)</button>
         <button onClick={() => generatePacket('fleet')} className="secondary" style={{ marginLeft: '0.5rem' }}>Fleet Coordination (v43)</button>
@@ -232,7 +238,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 46 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 47 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
