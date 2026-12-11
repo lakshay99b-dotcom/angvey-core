@@ -1,1 +1,1 @@
-CONTENT_FROM_FILE
+use client content here - full file will be passed in real call
