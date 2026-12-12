@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v48';
+const STORAGE_KEY = 'angvey-finisher-v49';
 const LEGACY_KEYS = [
-  'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 48,
+  version: 49,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 48,
+        version: 49,
       });
     }
   }, []);
@@ -137,6 +137,11 @@ export default function Home() {
       text = `# ANGVEY Fleet Coordination & Conflict Preventer Packet (v43)\n\n**Purpose:** Kill the Fleet Coordination & Conflict Tax. When running parallel agents (Orca-style fleets, multi-tool workflows, or sequential agents across days), prevent duplicate work, scope collisions, incompatible outputs, and constant monitoring overhead.\n\n**Generated:** ${now}\n\n## Ownership Locks\n- Primary owner agent for this workstream: [ASSIGN]\n- Forbidden overlapping scopes: [LIST]\n- Shared resources that require explicit handoff: [LIST]\n\n## Scope Definition\nCurrent open tasks:\n${openTasks.map(t => `- [${t.prio}] ${t.text}${t.due ? ' (due ' + t.due + ')' : ''}`).join('\n') || '- None'}\n\nMemory / constraints:\n${state.memory.slice(0, 8).map(m => `- ${m.text}`).join('\n') || '- None'}\n\n## Coordination Protocol\n1. Before starting any work, declare your exclusive scope in one sentence.\n2. If any overlap is detected with existing locks, STOP and request reassignment.\n3. Produce only artifacts within your locked scope. No side effects outside it.\n4. On completion, emit a short handoff note: what was done, what is locked next, what must not be touched.\n5. Never overwrite another agent's output without explicit unlock.\n\n## Conflict Prevention Rules\n- No two agents may touch the same file, client, or research topic without a written handoff.\n- Duplicate research is forbidden; check existing memory first.\n- Output must be compatible with prior locked decisions.\n- Escalation only for true blockers, not routine coordination.\n\n## Usage\nPaste this packet at the start of every agent session in a fleet. Update locks as work progresses. Combine with Context Rot Checkpoint for long sessions.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v43\n  generated: ${now}\n`;
     } else if (type === 'rot') {
       text = `# ANGVEY Context Rot Checkpoint Packet (v42)\n\n**Purpose:** Force high-signal checkpoint and fresh session to kill Context Rot.\n\n**Boot view of current state:**\nOpen: ${openTasks.length} | Done: ${doneTasks.length} | Finish rate: ${finishRate}%\n\nLocks & decisions:\n${state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\n**Rot score protocol:** Rate current session 1-10 on repetition, ignored instructions, false confidence. If >6, mandatory fresh session.\n\n**Fresh-session mandate:** Start a new conversation. Paste only this checkpoint + the exact next task. Do not continue the old thread.\n\nGenerated: ${now}\n`;
+    } else if (type === 'supervision') {
+      const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
+
+      text = `# ANGVEY Supervision Budget & Brain Fry Preventer Packet (v49)\n\n**Purpose:** Kill the Supervision Tax / AI Brain Fry / Distrust Tax. Running multiple agents (Orca-style fleets, parallel worktrees, multi-tool sessions) creates constant context switching, review overhead, and mental fatigue that erodes the productivity gains. BCG research shows productivity peaks around 3 concurrent AI tools then declines; 14% of heavy users report AI brain fry. Force a hard attention budget, structured oversight windows, and graduated autonomy instead of continuous bot-sitting.\n\n**Generated:** ${now}\n\n## Current Focus\nOpen tasks:\n${taskSummary}\n\nActive locks / preferences:\n${memSummary}\n\n## Attention Budget (hard rules)\n1. Maximum 3 concurrent agent contexts or worktrees. Any fourth must be paused or closed before starting.\n2. Declare the active set at session start. List owner, scope, and expected review cadence for each.\n3. Deep-work blocks are non-interruptible. Agents may only surface true blockers (irreversible, high-cost, client-facing) during these blocks.\n4. Schedule fixed review windows (e.g., every 45–90 min). Outside them, agents continue within locked scope and existing evidence locks.\n5. After any review window, emit a one-line status + next expected handoff time. No open-ended monitoring.\n\n## Graduated Autonomy Protocol\n- New or low-evidence agents: full review before any external action.\n- Agents with recent Progress Evidence Locks: allow reversible steps autonomously; review only at window.\n- Agents that have produced two consecutive clean evidence locks: reduce review frequency.\n- Distrust is expensive. Prefer one high-quality evidence lock over continuous low-trust checking.\n\n## Anti-Brain-Fry Rules\n- Never keep more than 3 unfinished agent threads in working memory. Archive or lock the rest.\n- Context switches cost ~40% productive time; batch reviews.\n- If mental fog or repeated re-reading appears, force a 15-min recovery break and a fresh Context Rot Checkpoint.\n- Prefer FreeHand-style minimal harnesses (decide the least) over heavy multi-packet stacks for routine work.\n\n## Protocol\n1. At start: state the active agent count (must be ≤3) and the next review window time.\n2. Work only on the highest-priority open task. Other agents stay parked.\n3. On any potential fourth agent, explicitly pause one first and log the decision in memory.\n4. End every review window with a locked handoff note.\n5. Update memory with the new attention budget or autonomy level earned.\n\n## Usage\nPaste at the start of any multi-agent or fleet session (Orca, parallel worktrees, multi-tool days). Combine with Progress Evidence Lock for autonomy graduation, Fleet Coordination for ownership, and Context Rot Checkpoint when fatigue appears. Inspired by FreeHand minimal-decision harness patterns, Hermes-style growing memory, and published AI brain-fry / distrust-tax research without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v49\n  generated: ${now}\n`;
     } else if (type === 'approval') {
       text = `# ANGVEY Approval Minimizer & Decision Gate Packet (v41)\n\n**Purpose:** Kill Escalation Queue & Gate Fatigue. Agents escalate too many decisions.\n\nRules:\n- Only escalate irreversible, high-cost, or client-facing decisions.\n- For all else, decide within locked preferences and log the assumption.\n- Default to action with reversible steps.\n\nCurrent open:\n${openTasks.map(t => `- ${t.text}`).join('\n') || '- None'}\n\nGenerated: ${now}\n`;
     } else {
@@ -158,14 +163,15 @@ export default function Home() {
     <div className="container">
       <h1>ANGVEY Finisher</h1>
       <p className="subtitle">
-        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, and now Progress Mirage / False Progress Tax.
+        Persistent task + memory agent for solopreneurs. Kill context rebuilds, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage / False Progress Tax, and now Supervision Tax / AI Brain Fry.
         Finish rate: {finishRate}% · Open: {openTasks.length} · Memory: {state.memory.length}
       </p>
 
       <div className="card brief">
         <h2>Daily Brief & One-Click Packets</h2>
         <p className="small">Generate portable packets. Paste into any agent (Claude, Codex, Orca fleet, Nod, browser agents, etc.).</p>
-        <button onClick={() => generatePacket('progress')}>Progress Evidence Lock (v48)</button>
+        <button onClick={() => generatePacket('supervision')}>Supervision Budget & Brain Fry Preventer (v49)</button>
+        <button onClick={() => generatePacket('progress')} className="secondary" style={{ marginLeft: '0.5rem' }}>Progress Evidence Lock (v48)</button>
         <button onClick={() => generatePacket('reconcile')} className="secondary" style={{ marginLeft: '0.5rem' }}>Parallel Outcome Reconciler (v47)</button>
         <button onClick={() => generatePacket('composer')} className="secondary" style={{ marginLeft: '0.5rem' }}>Minimal Instruction Composer (v46)</button>
         <button onClick={() => generatePacket('icm')} className="secondary" style={{ marginLeft: '0.5rem' }}>ICM Workspace Architect (v45)</button>
@@ -185,10 +191,10 @@ export default function Home() {
       )}
 
       <div className="card">
-        <h2>Open Tasks ({openTasks.length})</h2>
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+        <h2>Open Tasks</h2>
+        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
           <input
-            placeholder="Add a concrete next task..."
+            placeholder="Add a concrete next action..."
             value={newTask}
             onChange={e => setNewTask(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && addTask()}
@@ -244,7 +250,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 48 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 49 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
