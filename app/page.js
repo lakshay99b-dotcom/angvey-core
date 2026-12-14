@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v50';
+const STORAGE_KEY = 'angvey-finisher-v51';
 const LEGACY_KEYS = [
-  'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 50,
+  version: 51,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 50,
+        version: 51,
       });
     }
   }, []);
@@ -100,7 +100,14 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'interrupt') {
+    if (type === 'decision') {
+      const high = openTasks.filter(t => t.prio === 'high').slice(0, 3);
+      const taskSummary = openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
+      const suggestedNext = high[0] || openTasks[0] || { text: 'No open tasks — lock current memory and end session.' };
+
+      text = `# ANGVEY Decision Architecture & Micro-Decision Killer Packet (v51)\n\n**Purpose:** Kill the Decision Fatigue / Priority Paralysis / Micro-Decision Tax. After interrupts are shielded and supervision is budgeted, solopreneurs still drown in micro-choices: which of the open tasks to do next, which agent option to pick, whether to switch contexts. Force a strict decision tier system and a single recommended next action so the human only decides irreversible high-stakes items.\n\n**Generated:** ${now}\n\n## Current State\nOpen tasks:\n${taskSummary}\n\nActive locks / preferences:\n${memSummary}\n\nFinish rate: ${finishRate}%\n\n## Decision Tiers (enforce these)\n**Tier 0 — Auto / Silent (no human):** Reversible, low-cost, covered by existing memory locks or Progress Evidence. Agents continue without asking.\n\n**Tier 1 — Batched (review window only):** Medium impact, reversible with low cost. Queue and surface only at fixed review windows (max 3 items).\n\n**Tier 2 — Human Decision Required:** Irreversible, high-cost (money, reputation, client-facing, legal), or blocks the single highest-priority task and cannot be resolved from memory. Only these reach the human outside review windows.\n\n## Micro-Decision Killer Rules\n1. At any moment there is exactly one recommended next action. Everything else is parked.\n2. Recommended next (based on current priorities and locks): **${suggestedNext.text}**\n3. Agents must not generate more than one alternative for any Tier 2 decision.\n4. After any human decision, write a memory lock that turns the same class of question into Tier 0 or Tier 1 forever.\n5. If two or more tasks compete for attention, the one with the earliest due date or highest explicit priority wins; do not re-debate.\n\n## Protocol\n1. Session start: declare the single recommended next action and current decision tier scope.\n2. Agents operate inside Tier 0/1 silently. Any potential decision is scored against the tiers before escalating.\n3. At review window, present at most one Tier 2 item + the batched Tier 1 list.\n4. Human only touches Tier 2. Everything else is either auto-handled or deferred with a lock.\n5. Update memory so future sessions inherit the reduced decision surface.\n\n## Usage\nPaste at the start of any session where multiple open tasks or agent options create choice overload. Combine with Interrupt Shield (v50) for batching and Supervision Budget (v49) for concurrent limits. Inspired by decision-tier architectures, priority-queue patterns in agent harnesses (context-mode / FreeHand minimalism), and published decision-fatigue research for solo founders — without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v51\n  generated: ${now}\n`;
+    } else if (type === 'interrupt') {
       const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
       const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
 
@@ -113,7 +120,7 @@ export default function Home() {
     } else if (type === 'daily') {
       text = `# ANGVEY Daily Brief\n\nOpen: ${openTasks.length} | Done: ${doneTasks.length} | Finish rate: ${finishRate}%\n\nTop open:\n${openTasks.slice(0,5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nGenerated: ${now}\n`;
     } else {
-      text = `# ANGVEY Packet (${type})\n\nUse the Interrupt Shield for today\'s focus. Full prior packets remain available in history.\n\nGenerated: ${now}\n`;
+      text = `# ANGVEY Packet (${type})\n\nUse the Decision Architecture packet for today's focus. Full prior packets remain available in history.\n\nGenerated: ${now}\n`;
     }
 
     setPacket(text);
@@ -132,11 +139,12 @@ export default function Home() {
   return (
     <div className="container">
       <h1>ANGVEY Finisher</h1>
-      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, and now Interrupt / Escalation Fatigue Tax.</p>
+      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, and now Decision Fatigue / Priority Paralysis Tax.</p>
 
       <div className="card">
         <h2>Daily Brief · One-click packets</h2>
-        <button onClick={() => generatePacket('interrupt')}>Interrupt Shield & Escalation Filter (v50)</button>
+        <button onClick={() => generatePacket('decision')}>Decision Architecture & Micro-Decision Killer (v51)</button>
+        <button onClick={() => generatePacket('interrupt')} className="secondary" style={{ marginLeft: '0.5rem' }}>Interrupt Shield (v50)</button>
         <button onClick={() => generatePacket('supervision')} className="secondary" style={{ marginLeft: '0.5rem' }}>Supervision Budget (v49)</button>
         <button onClick={() => generatePacket('daily')} className="secondary" style={{ marginLeft: '0.5rem' }}>Daily Brief</button>
       </div>
@@ -209,7 +217,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 50 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 51 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
