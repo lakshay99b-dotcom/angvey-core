@@ -3,20 +3,20 @@
 **ANGVEY Core Product**  
 Daily-evolving AI solution targeting the most unique and highly pinching problems in the world.
 
-## Day 52 (15 Dec 2026) — Context Compressor & Tool Output Shield Packet: Kill Tool Output Flood / Context Pollution Tax
+## Day 53 (16 Dec 2026) — Skill Debloater & Collision Shield Packet: Kill Skill Bloat / Collision Tax
 
-Attacked the Tool Output Flood / Context Pollution Tax. Even with decision tiers and interrupt shields, agents still dump raw tool outputs, logs, file trees, and search results into the context window. This causes rapid context rot, token waste, cost spikes, and forced session restarts that erase prior gains.
+Attacked the Skill Bloat / Skill Collision / Prompt Bloat Tax. Agents load too many skills, inject non-actionable body text, suffer description collisions, and experience skill takeover when same-job skills are both active. This wastes tokens, dilutes attention, causes functional failures, and inflates costs.
 
-**Problem attacked:** Tool Output Flood / Context Pollution Tax. One-click generates a Context Compressor packet that enforces strict summarization, progressive disclosure, signal-only injection, and memory locks of extracted facts. Inspired by trending context-mode (sandbox + local SQLite FTS index keeping 99% of bytes out of context) and Headroom (content-aware compression of tool outputs/logs/JSON, 20-95% token savings) patterns — without copying any code.
+**Problem attacked:** Skill Bloat / Collision Tax. One-click generates a Skill Debloater packet that enforces shortlists of active skills (max 7), progressive disclosure of bodies, extraction of only actionable rules, collision detection with priority locks, and memory of resolved skill preferences. Inspired by SkillReducer debloating patterns, skill-clash empirical studies (takeover drops when merged examples used), and progressive disclosure architectures — without copying any code.
 
 **What shipped:**
-- Storage bumped to v52 (auto-loads v51–v28)
-- New Context Compressor & Tool Output Shield button in Daily Brief
-- Generates a focused compression protocol + shield rules from current tasks and memory
+- Storage bumped to v53 (auto-loads v52–v28)
+- New Skill Debloater & Collision Shield button in Daily Brief
+- Generates focused debloat protocol + collision rules from current tasks and memory
 - Subtitle and vision updated to include the new tax
 - Still zero-dependency, instant Vercel deploy
 
-Builds on Day 51 Decision Architecture. Previous: Interrupt Shield, Supervision Budget, Progress Evidence Lock, Parallel Outcome Reconciler, Minimal Instruction Composer, ICM Workspace Architect, Action Audit, Fleet Coordination, Context Rot Checkpoint, Approval Minimizer, and earlier finishers.
+Builds on Day 52 Context Compressor. Previous: Decision Architecture, Interrupt Shield, Supervision Budget, and earlier finishers.
 
 ## How to run
 ```bash
@@ -26,4 +26,4 @@ npm run dev
 Deploy on Vercel: connect this repo (zero config). Suggested project name: angvey-finisher or angvey-core.
 
 ## Vision
-Lightweight, production-ready tool that helps solopreneurs finish work without constant context rebuilds, draft rework, verification tax, methodology drift, research paste tax, parallel agent conflicts, attention residue from unfinished threads, cross-client contamination, silent quality regression, silent cost explosions & untraced actions, handoff context loss & premature completion, escalation queues & gate fatigue, long-session context rot, fleet coordination & conflict tax, silent action & irreversible mistake tax, structure drift & workspace chaos tax, prompt bloat & skill collision tax, parallel outcome reconciliation tax, progress mirage / false progress tax, supervision tax / AI brain fry, interrupt / escalation fatigue tax, decision fatigue / priority paralysis tax, or tool output flood / context pollution tax. Eventually sellable as a focused "finish what you start" companion for AI-powered freelancers. Portable skill cards and one-click packets make memory, discipline, and work state usable across any agent.
+Lightweight, production-ready tool that helps solopreneurs finish work without constant context rebuilds, draft rework, verification tax, methodology drift, research paste tax, parallel agent conflicts, attention residue from unfinished threads, cross-client contamination, silent quality regression, silent cost explosions & untraced actions, handoff context loss & premature completion, escalation queues & gate fatigue, long-session context rot, fleet coordination & conflict tax, silent action & irreversible mistake tax, structure drift & workspace chaos tax, prompt bloat & skill collision tax, parallel outcome reconciliation tax, progress mirage / false progress tax, supervision tax / AI brain fry, interrupt / escalation fatigue tax, decision fatigue / priority paralysis tax, tool output flood / context pollution tax, or skill bloat / collision tax. Eventually sellable as a focused "finish what you start" companion for AI-powered freelancers. Portable skill cards and one-click packets make memory, discipline, and work state usable across any agent.

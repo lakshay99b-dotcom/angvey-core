@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v52';
+const STORAGE_KEY = 'angvey-finisher-v53';
 const LEGACY_KEYS = [
-  'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 52,
+  version: 53,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 52,
+        version: 53,
       });
     }
   }, []);
@@ -100,7 +100,12 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'compressor') {
+    if (type === 'skill') {
+      const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
+
+      text = `# ANGVEY Skill Debloater & Collision Shield Packet (v53)\n\n**Purpose:** Kill the Skill Bloat / Skill Collision / Prompt Bloat Tax. Agents load dozens of skills, inject non-actionable body text and examples, suffer description collisions that degrade selection accuracy, and experience skill takeover (one skill's rules fully followed, the other's dropped) when same-job skills are both active. Force shortlists, progressive disclosure, actionable-only extraction, and collision locks so the agent stays focused and cheap.\n\n**Generated:** ${now}\n\n## Current State\nOpen tasks:\n${taskSummary}\n\nActive locks / preferences:\n${memSummary}\n\nFinish rate: ${finishRate}%\n\n## Skill Debloat & Collision Rules\n1. Maintain an active skill shortlist of max 7. All others are dormant; load descriptions only, never bodies until selected.\n2. On skill selection, extract and inject only the actionable core rules (ignore background, examples, templates unless explicitly needed). Prefer merged or priority-locked versions for same-job skills.\n3. Detect collision risk: if two skills cover the same job, load only the higher-priority one or a pre-merged lock. Never both raw.\n4. After resolving a collision or preference, write a memory lock that permanently prioritizes one skill or a fused rule set.\n5. If total skill-related tokens exceed 15% of context budget, force a debloat pass: unload inactive bodies and compress remaining to rules only.\n\n## Debloat Protocol\n1. Session start: declare the active shortlist (from memory locks + current task fit) and collision policy.\n2. Agents route skill invocation through progressive disclosure: description for routing, body rules only on use, full original on demand via key.\n3. Prefer skills that have been previously locked or scored high on task fit. Discard low-signal skills from the shortlist.\n4. On any detected takeover or conflict, halt, apply priority lock, and update memory.\n5. End of session: lock the winning skill preferences for future runs.\n\n## Usage\nPaste at the start of any session using multiple skills or agent harnesses with skill systems. Combine with Context Compressor (v52) to keep tool outputs lean and Decision Architecture (v51) to reduce choice surface. Inspired by SkillReducer debloating (non-actionable content removal), skill-clash empirical results (takeover reduced by merged examples), and progressive disclosure patterns — without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v53\n  generated: ${now}\n`;
+    } else if (type === 'compressor') {
       const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
       const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
 
@@ -125,7 +130,7 @@ export default function Home() {
     } else if (type === 'daily') {
       text = `# ANGVEY Daily Brief\n\nOpen: ${openTasks.length} | Done: ${doneTasks.length} | Finish rate: ${finishRate}%\n\nTop open:\n${openTasks.slice(0,5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nGenerated: ${now}\n`;
     } else {
-      text = `# ANGVEY Packet (${type})\n\nUse the Context Compressor packet for today's focus. Full prior packets remain available in history.\n\nGenerated: ${now}\n`;
+      text = `# ANGVEY Packet (${type})\n\nUse the Skill Debloater packet for today's focus. Full prior packets remain available in history.\n\nGenerated: ${now}\n`;
     }
 
     setPacket(text);
@@ -144,11 +149,12 @@ export default function Home() {
   return (
     <div className="container">
       <h1>ANGVEY Finisher</h1>
-      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, and now Tool Output Flood / Context Pollution Tax.</p>
+      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, Tool Output Flood / Context Pollution Tax, and now Skill Bloat / Collision Tax.</p>
 
       <div className="card">
         <h2>Daily Brief · One-click packets</h2>
-        <button onClick={() => generatePacket('compressor')}>Context Compressor & Tool Output Shield (v52)</button>
+        <button onClick={() => generatePacket('skill')}>Skill Debloater & Collision Shield (v53)</button>
+        <button onClick={() => generatePacket('compressor')} className="secondary" style={{ marginLeft: '0.5rem' }}>Context Compressor (v52)</button>
         <button onClick={() => generatePacket('decision')} className="secondary" style={{ marginLeft: '0.5rem' }}>Decision Architecture (v51)</button>
         <button onClick={() => generatePacket('interrupt')} className="secondary" style={{ marginLeft: '0.5rem' }}>Interrupt Shield (v50)</button>
         <button onClick={() => generatePacket('supervision')} className="secondary" style={{ marginLeft: '0.5rem' }}>Supervision Budget (v49)</button>
@@ -223,7 +229,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 52 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 53 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
