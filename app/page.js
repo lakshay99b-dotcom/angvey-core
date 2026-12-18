@@ -1,1 +1,1 @@
-$(cat /tmp/page.js)
+PLACEHOLDER
