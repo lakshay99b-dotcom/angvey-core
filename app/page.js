@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v55';
+const STORAGE_KEY = 'angvey-finisher-v56';
 const LEGACY_KEYS = [
-  'angvey-finisher-v54', 'angvey-finisher-v53', 'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v55', 'angvey-finisher-v54', 'angvey-finisher-v53', 'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 55,
+  version: 56,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 55,
+        version: 56,
       });
     }
   }, []);
@@ -100,7 +100,12 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'minimalism') {
+    if (type === 'shipping') {
+      const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
+
+      text = `# ANGVEY Shipping Enforcer & Perfectionism Killer Packet (v56)\n\n**Purpose:** Kill the Perfectionism / Never-Ship / Polish-Over-Progress Tax. AI agents and solopreneurs using them generate endless motion (edge cases, polish, docs, speculative features) while delaying the moment something is actually usable or chargeable. This creates revenue delay, opportunity cost, and progress mirage. Force a hard ship bias.\n\n**Generated:** ${now}\n\n## Current State\nOpen tasks:\n${taskSummary}\n\nActive locks / preferences:\n${memSummary}\n\nFinish rate: ${finishRate}%\n\n## Shipping Ladder (apply before any further work)\n1. Does a paying customer exist who would accept the current state today? → Yes: ship it now.\n2. What is the single smallest change that makes it chargeable / usable by a real person? → Do only that.\n3. Is this polish, an edge case, a doc, or a "nice to have"? → Defer or delete it.\n4. Does it already work for the happy path of the core job? → Stop and ship.\n5. Only then consider non-blocking improvements, and time-box them to <20% of the session.\n\n## Enforcer Rules\n1. At session start, declare the ship criteria: "This is done when [specific observable outcome a customer can pay for or use]."\n2. Cap polish and non-core work. Any suggestion that does not move the ship criteria must be explicitly rejected or deferred to a memory lock.\n3. Require a "what we are NOT building" list before implementing anything new.\n4. After shipping, lock the decision: "Shipped vX. Next polish only if revenue or clear user signal appears."\n5. Measure success by shipped outcomes and money in, not by lines written or features added. Combine with Minimalism Enforcer.\n\n## Protocol\n1. Session start: load this packet, state ship criteria out loud, load any prior shipping locks.\n2. For every proposed change: apply the ladder. If it fails the first three rungs, delete the idea.\n3. Prefer "good enough to charge" over "perfect". Default to shipping the happy path.\n4. On completion, generate a short "shipped + deferred" note and store as a memory lock.\n5. Use with Minimalism Enforcer and Decision Architecture for compounding velocity.\n\n## Usage\nPaste at the start of any building or coding-agent session. Inspired by YAGNI / least-code agent patterns (Ponytail-style ladders) applied to shipping bias, plus observed solopreneur failure modes of endless refinement — without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v56\n  generated: ${now}\n`;
+    } else if (type === 'minimalism') {
       const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
       const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
 
@@ -116,7 +121,7 @@ export default function Home() {
     } else if (type === 'supervision') {
       text = `# ANGVEY Supervision Budget & Brain Fry Preventer Packet (v49)\n\n**Purpose:** Kill Supervision Tax / AI Brain Fry. Cap concurrent agents, fixed review windows.\n\nGenerated: ${now}\n`;
     } else {
-      text = `# ANGVEY Daily Brief Packet\n\nFocus today: Apply Minimalism Enforcer first.\n\nOpen tasks:\n${openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory locks:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nFinish rate: ${finishRate}%\n\nGenerated: ${now}\n`;
+      text = `# ANGVEY Daily Brief Packet\n\nFocus today: Apply Shipping Enforcer first, then Minimalism.\n\nOpen tasks:\n${openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory locks:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nFinish rate: ${finishRate}%\n\nGenerated: ${now}\n`;
     }
 
     setPacket(text);
@@ -135,11 +140,12 @@ export default function Home() {
   return (
     <div className="container">
       <h1>ANGVEY Finisher</h1>
-      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, Tool Output Flood / Context Pollution Tax, Skill Bloat / Collision Tax, and now Code Bloat / Speculative Implementation Tax.</p>
+      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, Tool Output Flood / Context Pollution Tax, Skill Bloat / Collision Tax, Code Bloat / Speculative Implementation Tax, and now Perfectionism / Never-Ship / Polish-Over-Progress Tax.</p>
 
       <div className="card">
         <h2>Daily Brief · One-click packets</h2>
-        <button onClick={() => generatePacket('minimalism')}>Minimalism Enforcer & Code Bloat Killer (v55)</button>
+        <button onClick={() => generatePacket('shipping')}>Shipping Enforcer & Perfectionism Killer (v56)</button>
+        <button onClick={() => generatePacket('minimalism')} className="secondary" style={{ marginLeft: '0.5rem' }}>Minimalism Enforcer (v55)</button>
         <button onClick={() => generatePacket('skill')} className="secondary" style={{ marginLeft: '0.5rem' }}>Skill Debloater (v53)</button>
         <button onClick={() => generatePacket('compressor')} className="secondary" style={{ marginLeft: '0.5rem' }}>Context Compressor (v52)</button>
         <button onClick={() => generatePacket('decision')} className="secondary" style={{ marginLeft: '0.5rem' }}>Decision Architecture (v51)</button>
@@ -216,7 +222,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 55 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 56 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
