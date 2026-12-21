@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v56';
+const STORAGE_KEY = 'angvey-finisher-v57';
 const LEGACY_KEYS = [
-  'angvey-finisher-v55', 'angvey-finisher-v54', 'angvey-finisher-v53', 'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v56', 'angvey-finisher-v55', 'angvey-finisher-v54', 'angvey-finisher-v53', 'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 56,
+  version: 57,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 56,
+        version: 57,
       });
     }
   }, []);
@@ -100,7 +100,12 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'shipping') {
+    if (type === 'falsedone') {
+      const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
+
+      text = `# ANGVEY False Done Enforcer & Premature Completion Killer Packet (v57)\n\n**Purpose:** Kill the False Done / Premature Completion Claim Tax. AI agents frequently declare a task "done" after generating code, edits, or actions without producing verifiable evidence that the acceptance criteria are met. Solopreneurs then re-check, fix silent failures, or ship incomplete work. Force evidence before any completion claim.\n\n**Generated:** ${now}\n\n## Current State\nOpen tasks:\n${taskSummary}\n\nActive locks / preferences:\n${memSummary}\n\nFinish rate: ${finishRate}%\n\n## Completion Ladder (apply before claiming done)\n1. Restate the observable acceptance criteria in one sentence. What would a real user or test see if this is finished?\n2. Produce concrete evidence: run the happy path, show output, diff, test result, or screenshot description. No evidence = not done.\n3. Check the three most likely failure modes or edge cases. If any fail, fix or explicitly defer with a memory lock.\n4. Confirm no silent regressions on previously working paths.\n5. Only then output "Done: [criteria] verified by [evidence summary]."\n\n## Enforcer Rules\n1. Never use the word "done", "complete", or "finished" until the ladder is walked and evidence is shown.\n2. Prefer a short verification script or command over narrative claims.\n3. If criteria are vague, stop and ask for one measurable outcome before continuing.\n4. After verified completion, lock it: "Verified done for [task]. Deferred: [list]."\n5. Combine with Shipping Enforcer so verified-done items can ship immediately.\n\n## Protocol\n1. Session start: load this packet, restate criteria for the top open task, load prior verification locks.\n2. For every sub-task: apply the ladder out loud before any completion language.\n3. Default to "not done" until evidence exists. Measure success by verified outcomes, not claims.\n4. On verified completion, generate a short evidence note and store as a memory lock.\n5. Use with Minimalism and Shipping Enforcer for compounding velocity without false progress.\n\n## Usage\nPaste at the start of any building, coding, or agent session. Inspired by production failure modes where agents claim completion without checks, Freehand-style self-managed verification, and observed solopreneur rework patterns — without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v57\n  generated: ${now}\n`;
+    } else if (type === 'shipping') {
       const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
       const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
 
@@ -121,7 +126,7 @@ export default function Home() {
     } else if (type === 'supervision') {
       text = `# ANGVEY Supervision Budget & Brain Fry Preventer Packet (v49)\n\n**Purpose:** Kill Supervision Tax / AI Brain Fry. Cap concurrent agents, fixed review windows.\n\nGenerated: ${now}\n`;
     } else {
-      text = `# ANGVEY Daily Brief Packet\n\nFocus today: Apply Shipping Enforcer first, then Minimalism.\n\nOpen tasks:\n${openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory locks:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nFinish rate: ${finishRate}%\n\nGenerated: ${now}\n`;
+      text = `# ANGVEY Daily Brief Packet\n\nFocus today: Apply False Done Enforcer first, then Shipping Enforcer.\n\nOpen tasks:\n${openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory locks:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nFinish rate: ${finishRate}%\n\nGenerated: ${now}\n`;
     }
 
     setPacket(text);
@@ -140,11 +145,12 @@ export default function Home() {
   return (
     <div className="container">
       <h1>ANGVEY Finisher</h1>
-      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, Tool Output Flood / Context Pollution Tax, Skill Bloat / Collision Tax, Code Bloat / Speculative Implementation Tax, and now Perfectionism / Never-Ship / Polish-Over-Progress Tax.</p>
+      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, Tool Output Flood / Context Pollution Tax, Skill Bloat / Collision Tax, Code Bloat / Speculative Implementation Tax, Perfectionism / Never-Ship / Polish-Over-Progress Tax, and now False Done / Premature Completion Claim Tax.</p>
 
       <div className="card">
         <h2>Daily Brief · One-click packets</h2>
-        <button onClick={() => generatePacket('shipping')}>Shipping Enforcer & Perfectionism Killer (v56)</button>
+        <button onClick={() => generatePacket('falsedone')}>False Done Enforcer & Premature Completion Killer (v57)</button>
+        <button onClick={() => generatePacket('shipping')} className="secondary" style={{ marginLeft: '0.5rem' }}>Shipping Enforcer (v56)</button>
         <button onClick={() => generatePacket('minimalism')} className="secondary" style={{ marginLeft: '0.5rem' }}>Minimalism Enforcer (v55)</button>
         <button onClick={() => generatePacket('skill')} className="secondary" style={{ marginLeft: '0.5rem' }}>Skill Debloater (v53)</button>
         <button onClick={() => generatePacket('compressor')} className="secondary" style={{ marginLeft: '0.5rem' }}>Context Compressor (v52)</button>
@@ -222,7 +228,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 56 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 57 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
