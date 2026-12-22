@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v57';
+const STORAGE_KEY = 'angvey-finisher-v58';
 const LEGACY_KEYS = [
-  'angvey-finisher-v56', 'angvey-finisher-v55', 'angvey-finisher-v54', 'angvey-finisher-v53', 'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
+  'angvey-finisher-v57', 'angvey-finisher-v56', 'angvey-finisher-v55', 'angvey-finisher-v54', 'angvey-finisher-v53', 'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49', 'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45', 'angvey-finisher-v44', 'angvey-finisher-v43', 'angvey-finisher-v42', 'angvey-finisher-v41',
   'angvey-finisher-v40', 'angvey-finisher-v39', 'angvey-finisher-v38',
   'angvey-finisher-v37', 'angvey-finisher-v36', 'angvey-finisher-v35',
   'angvey-finisher-v34', 'angvey-finisher-v33', 'angvey-finisher-v32',
@@ -15,7 +15,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 57,
+  version: 58,
 };
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 57,
+        version: 58,
       });
     }
   }, []);
@@ -100,7 +100,12 @@ export default function Home() {
     const now = new Date().toISOString();
     let text = '';
 
-    if (type === 'falsedone') {
+    if (type === 'knowledge') {
+      const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
+      const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
+
+      text = `# ANGVEY Knowledge Portability & Unpinned Context Killer Packet (v58)\n\n**Purpose:** Kill the Unpinned Knowledge / Context Rebuild / Non-Portable Memory Tax. Solopreneurs and their agents constantly re-paste the same research, client notes, decisions, and constraints because knowledge lives only in ephemeral chat history or agent-internal memory. This creates rebuild overhead, contamination risk, silent drift, and broken handoffs. Force knowledge to be pinned, portable, and receipted.\n\n**Generated:** ${now}\n\n## Current State\nOpen tasks:\n${taskSummary}\n\nActive locks / preferences:\n${memSummary}\n\nFinish rate: ${finishRate}%\n\n## Portability Ladder (apply before any session)\n1. Extract lasting knowledge: decisions, client constraints, research conclusions, preferences. Discard one-off chat noise.\n2. Pin it: assign a short digest (content hash or date+summary) and store as a portable memory lock. Prefer plain markdown over agent-specific stores.\n3. On session start: load only pinned digests + one-line summaries. Never dump full prior chats.\n4. When a decision uses pinned knowledge, emit a receipt: "Used pin [digest] for [outcome]."\n5. After verified use, update or supersede the pin so future sessions stay current.\n\n## Enforcer Rules\n1. Never rely on unpinned chat context for decisions that affect customers, money, or shipping.\n2. Cap pasted research to the minimum facts that change the outcome. Prefer a pinned summary.\n3. Prefer portable markdown locks that any agent can read over internal vector stores or session memory.\n4. On handoff or resume, export the active pins as a short packet so the next agent starts with the same evidence.\n5. Combine with False Done Enforcer so receipts prove what knowledge was actually used.\n\n## Protocol\n1. Session start: load this packet, list active pins, restate the top task against pinned constraints.\n2. For every knowledge-dependent action: apply the ladder, emit a receipt, lock the pin if new.\n3. Default to "unpinned = temporary". Measure success by reduced rebuilds and cleaner handoffs.\n4. On completion, generate a short pin update note and store as a memory lock.\n5. Use with Shipping and False Done Enforcers for compounding velocity without context tax.\n\n## Usage\nPaste at the start of any multi-session or multi-agent workflow. Inspired by portable Knowledge Image patterns (pin-by-digest, local-first receipts, verifiable state) from knolo-style frameworks, applied as a lightweight protocol for solopreneurs — without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v58\n  generated: ${now}\n`;
+    } else if (type === 'falsedone') {
       const taskSummary = openTasks.slice(0, 4).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None';
       const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
 
@@ -126,7 +131,7 @@ export default function Home() {
     } else if (type === 'supervision') {
       text = `# ANGVEY Supervision Budget & Brain Fry Preventer Packet (v49)\n\n**Purpose:** Kill Supervision Tax / AI Brain Fry. Cap concurrent agents, fixed review windows.\n\nGenerated: ${now}\n`;
     } else {
-      text = `# ANGVEY Daily Brief Packet\n\nFocus today: Apply False Done Enforcer first, then Shipping Enforcer.\n\nOpen tasks:\n${openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory locks:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nFinish rate: ${finishRate}%\n\nGenerated: ${now}\n`;
+      text = `# ANGVEY Daily Brief Packet\n\nFocus today: Apply Knowledge Portability first, then False Done Enforcer.\n\nOpen tasks:\n${openTasks.slice(0, 5).map(t => `- [${t.prio}] ${t.text}`).join('\n') || '- None'}\n\nMemory locks:\n${state.memory.slice(0,5).map(m => `- ${m.text}`).join('\n') || '- None'}\n\nFinish rate: ${finishRate}%\n\nGenerated: ${now}\n`;
     }
 
     setPacket(text);
@@ -145,11 +150,12 @@ export default function Home() {
   return (
     <div className="container">
       <h1>ANGVEY Finisher</h1>
-      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, Tool Output Flood / Context Pollution Tax, Skill Bloat / Collision Tax, Code Bloat / Speculative Implementation Tax, Perfectionism / Never-Ship / Polish-Over-Progress Tax, and now False Done / Premature Completion Claim Tax.</p>
+      <p className="subtitle">Persistent task + memory agent for solopreneurs. Kill context rebuilds, interrupt tax, verification tax, methodology drift, parallel conflicts, attention residue, client contamination, quality regression, cost explosions, handoff loss, escalation queues, context rot, fleet coordination, silent action, structure drift, prompt bloat, Parallel Outcome Reconciliation Tax, Progress Mirage, Supervision Tax, Interrupt / Escalation Fatigue Tax, Decision Fatigue / Priority Paralysis Tax, Tool Output Flood / Context Pollution Tax, Skill Bloat / Collision Tax, Code Bloat / Speculative Implementation Tax, Perfectionism / Never-Ship / Polish-Over-Progress Tax, False Done / Premature Completion Claim Tax, and now Unpinned Knowledge / Context Rebuild / Non-Portable Memory Tax.</p>
 
       <div className="card">
         <h2>Daily Brief · One-click packets</h2>
-        <button onClick={() => generatePacket('falsedone')}>False Done Enforcer & Premature Completion Killer (v57)</button>
+        <button onClick={() => generatePacket('knowledge')}>Knowledge Portability & Unpinned Context Killer (v58)</button>
+        <button onClick={() => generatePacket('falsedone')} className="secondary" style={{ marginLeft: '0.5rem' }}>False Done Enforcer (v57)</button>
         <button onClick={() => generatePacket('shipping')} className="secondary" style={{ marginLeft: '0.5rem' }}>Shipping Enforcer (v56)</button>
         <button onClick={() => generatePacket('minimalism')} className="secondary" style={{ marginLeft: '0.5rem' }}>Minimalism Enforcer (v55)</button>
         <button onClick={() => generatePacket('skill')} className="secondary" style={{ marginLeft: '0.5rem' }}>Skill Debloater (v53)</button>
@@ -228,7 +234,7 @@ export default function Home() {
       )}
 
       <p className="small" style={{ marginTop: '2rem', textAlign: 'center' }}>
-        ANGVEY Core · Day 57 · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 58 · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
