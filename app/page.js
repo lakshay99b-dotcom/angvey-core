@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const STORAGE_KEY = 'angvey-finisher-v61';
+const STORAGE_KEY = 'angvey-finisher-v62';
 const LEGACY_KEYS = [
-  'angvey-finisher-v60', 'angvey-finisher-v59', 'angvey-finisher-v58', 'angvey-finisher-v57',
+  'angvey-finisher-v61', 'angvey-finisher-v60', 'angvey-finisher-v59', 'angvey-finisher-v58', 'angvey-finisher-v57',
   'angvey-finisher-v56', 'angvey-finisher-v55', 'angvey-finisher-v54', 'angvey-finisher-v53',
   'angvey-finisher-v52', 'angvey-finisher-v51', 'angvey-finisher-v50', 'angvey-finisher-v49',
   'angvey-finisher-v48', 'angvey-finisher-v47', 'angvey-finisher-v46', 'angvey-finisher-v45',
@@ -18,7 +18,7 @@ const LEGACY_KEYS = [
 const defaultState = {
   tasks: [],
   memory: [],
-  version: 61,
+  version: 62,
 };
 
 export default function Home() {
@@ -46,7 +46,7 @@ export default function Home() {
       setState({
         tasks: loaded.tasks || [],
         memory: loaded.memory || [],
-        version: 61,
+        version: 62,
       });
     }
   }, []);
@@ -105,14 +105,16 @@ export default function Home() {
     const memSummary = state.memory.slice(0, 5).map(m => `- ${m.text}`).join('\n') || '- None';
     let text = '';
 
-    if (type === 'worldstate') {
-      text = `# ANGVEY World-State Receipt & Silent Drift Killer Packet (v61)\n\n**Purpose:** Kill the Silent Success Drift / Unverified World-State Tax. Agents (especially computer-use and multi-step) report "done" or success based on tool return codes, self-assessment, or traces while the actual world state (files, UI, external systems, data) does not match the claim. Force every mutating action and completion to emit a verifiable receipt against observable world state.\n\n**Generated:** ${now}\n\n## Current Focus\nOpen tasks:\n${taskSummary}\n\nExisting locks / evidence notes:\n${memSummary}\n\n## World-State Protocol (mandatory)\n1. Before any mutating action (file write, click, API call, shell, browser action): state the expected before-state and after-state in observable terms.\n2. After the action: emit a Receipt that includes:\n   - Action taken\n   - Expected delta\n   - Observed evidence (screenshot path, file content hash/excerpt, test output, DOM snapshot, external confirmation, log line)\n   - Match: YES / NO / PARTIAL\n3. If Match is not YES, the action is not complete — retry, revert, or escalate. Do not proceed.\n4. On any "done" claim: the final Receipt must show acceptance criteria matched in world state, not just tool success.\n5. Prefer reversible actions and explicit verification steps over optimistic progress.\n\n## Anti-Drift Rules\n- Tool return code ≠ world-state change. Always verify the artifact or external system.\n- Stale observations are rejected. Re-observe after mutation.\n- Silent success (trace green, outcome wrong) is the failure mode this packet kills.\n- For computer-use: ground every action in a fresh screen/terminal observation before and after.\n\n## Protocol\n1. Start session by declaring the world-state verification standard for the task.\n2. After every significant mutation, produce the Receipt before next step.\n3. Completion requires a final Receipt showing criteria met; otherwise leave open.\n4. Update memory only with Receipt-backed locks.\n\n## Usage\nPaste at the start of any computer-use, browser, terminal, or multi-step agent session. Combine with False Done Enforcer and Computer-Use Evidence packets. Inspired by production silent-failure patterns, computer-use agents (NOCA-style), and reliability research on compounding errors — without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v61\n  generated: ${now}\n`;
+    if (type === 'checkpoint') {
+      text = `# ANGVEY Checkpoint & Safe Mutation Protocol Packet (v62)\n\n**Purpose:** Kill the Irreversible Action / No-Rollback Tax. Agents mutate files, systems, browser state, or external resources without declaring a checkpoint or rollback plan. Recoverable mistakes become expensive or permanent.\n\n**Generated:** ${now}\n\n## Current Focus\nOpen tasks:\n${taskSummary}\n\nExisting locks / notes:\n${memSummary}\n\n## Checkpoint Protocol (mandatory before mutations)\n1. Before any mutating action: declare a Checkpoint — what state is captured, where, and the exact restore command or steps.\n2. Classify the planned action:\n   - Reversible: native undo or trivial inverse\n   - Compensable: inverse action exists (delete, refund, revert)\n   - Irreversible: no safe undo (publish, send, delete without backup, payment)\n3. Prefer the smallest reversible step. Split large mutations.\n4. For Irreversible: pause and require explicit human confirmation or alternative path. Do not proceed otherwise.\n5. After action: record whether rollback is still available and any evidence of success.\n\n## Anti-No-Rollback Rules\n- Never mutate without a named checkpoint.\n- Tool success ≠ safe mutation. Always know the restore path.\n- Log the checkpoint in session memory for later reference.\n- Small, frequent checkpoints beat large risky leaps.\n\n## Protocol\n1. Start by stating the checkpoint standard for this task.\n2. Emit checkpoint declaration before each significant mutation.\n3. On completion, confirm all checkpoints were respected and any irreversible steps had confirmation.\n4. Store successful checkpoint patterns in memory.\n\n## Usage\nPaste at the start of any computer-use, coding, file, or multi-step agent session. Combine with World-State Receipt for full verification. Inspired by rising computer-use agents and runtime safety patterns — without copying any code.\n\nlicense: MIT\nmetadata:\n  author: ANGVEY Finisher\n  version: v62\n  generated: ${now}\n`;
+    } else if (type === 'worldstate') {
+      text = `# ANGVEY World-State Receipt & Silent Drift Killer Packet (v61)\n\n**Purpose:** Kill the Silent Success Drift / Unverified World-State Tax. Agents report success based on tool codes while actual world state does not match.\n\n**Generated:** ${now}\n\n## Current Focus\n${taskSummary}\n\n## Protocol\nRequire expected before/after, observed evidence, and Match: YES/NO before claiming completion. Tool code ≠ world state.\n\nCombine with Checkpoint protocol.\n\nlicense: MIT\n`;
     } else if (type === 'yagni') {
-      text = `# ANGVEY YAGNI Ladder & Speculative Code Killer Packet (v60)\n\n**Purpose:** Kill Speculative Implementation / Over-Engineering / Premature Abstraction Tax. Force existence ladder before adding code: does it need to exist? → stdlib/platform → existing dependency → one line → minimal complete change. Prefer deletion.\n\n**Generated:** ${now}\n\n## Current Focus\n${taskSummary}\n\n## Ladder\n1. Does this need to exist for the current task? If no → delete/do not add.\n2. Can platform/stdlib do it?\n3. Is there an existing dependency?\n4. Can it be one line?\n5. Only then: minimal complete change.\n\nEmit before/after and what was removed. Inspired by high-signal agent skills without copying code.\n\nlicense: MIT\n`;
+      text = `# ANGVEY YAGNI Ladder & Speculative Code Killer Packet (v60)\n\n**Purpose:** Kill Speculative Implementation / Over-Engineering Tax. Force existence ladder before adding code.\n\n**Generated:** ${now}\n\n## Current Focus\n${taskSummary}\n\n## Ladder\nDoes it need to exist? → stdlib/platform → existing dep → one line → minimal change. Prefer deletion.\n\nlicense: MIT\n`;
     } else if (type === 'falsedone') {
-      text = `# ANGVEY False Done Enforcer & Premature Completion Killer Packet (v57)\n\n**Purpose:** Kill False Done / Premature Completion Claim Tax. Agents declare "done" without verifiable evidence that acceptance criteria are met.\n\n**Generated:** ${now}\n\n## Protocol\n- No "done" without external evidence of criteria met.\n- List measurable delta + evidence pointer.\n- Confidence only from evidence strength.\n- Leave open if evidence missing.\n\nCombine with World-State Receipt for full coverage.\n\nlicense: MIT\n`;
+      text = `# ANGVEY False Done Enforcer & Premature Completion Killer Packet (v57)\n\n**Purpose:** Kill False Done Tax. No "done" without verifiable evidence of acceptance criteria met.\n\n**Generated:** ${now}\n\n## Protocol\nList measurable delta + evidence pointer. Leave open if missing.\n\nCombine with World-State and Checkpoint packets.\n\nlicense: MIT\n`;
     } else {
-      text = `# ANGVEY Packet (${type})\n\nGenerated: ${now}\nOpen tasks: ${taskSummary}\nUse with other enforcers. Focus on evidence over claims.\n`;
+      text = `# ANGVEY Packet (${type})\n\nGenerated: ${now}\nOpen tasks: ${taskSummary}\nUse with other enforcers. Focus on evidence and safe mutations over claims.\n`;
     }
 
     setPacket(text);
@@ -132,12 +134,13 @@ export default function Home() {
     <div className="container">
       <h1>ANGVEY Finisher</h1>
       <p className="subtitle">
-        Persistent task + memory agent for solopreneurs. Kill context rebuilds, false done, speculative code, unverified world-state drift, and more. Day 61 · Zero-dependency · Local-first · MIT
+        Persistent task + memory agent for solopreneurs. Kill context rebuilds, false done, speculative code, unverified world-state, irreversible mutations, and more. Day 62 · Zero-dependency · Local-first · MIT
       </p>
 
       <div className="card brief">
         <h2>Daily Brief · One-click packets</h2>
-        <button onClick={() => generatePacket('worldstate')}>World-State Receipt & Silent Drift Killer (v61)</button>
+        <button onClick={() => generatePacket('checkpoint')}>Checkpoint & Safe Mutation (v62)</button>
+        <button className="secondary" onClick={() => generatePacket('worldstate')} style={{ marginLeft: '0.5rem' }}>World-State Receipt (v61)</button>
         <button className="secondary" onClick={() => generatePacket('yagni')} style={{ marginLeft: '0.5rem' }}>YAGNI Ladder (v60)</button>
         <button className="secondary" onClick={() => generatePacket('falsedone')} style={{ marginLeft: '0.5rem' }}>False Done Enforcer (v57)</button>
         <div style={{ marginTop: '1rem' }}>
@@ -179,7 +182,7 @@ export default function Home() {
 
       <div className="card">
         <h3>Memory / Locks</h3>
-        <textarea placeholder="Evidence lock, note, or portable knowledge" value={newMemory} onChange={e => setNewMemory(e.target.value)} rows={2} />
+        <textarea placeholder="Evidence lock, checkpoint note, or portable knowledge" value={newMemory} onChange={e => setNewMemory(e.target.value)} rows={2} />
         <button onClick={addMemory}>Add Memory</button>
         {state.memory.slice(0, 8).map(m => (
           <div key={m.id} className="small step">{m.text}</div>
@@ -197,7 +200,7 @@ export default function Home() {
       </div>
 
       <p className="small" style={{ textAlign: 'center', marginTop: '2rem' }}>
-        ANGVEY Core · Day 61 · World-State Receipt · Zero-dependency · Local-first · MIT
+        ANGVEY Core · Day 62 · Checkpoint & Safe Mutation · Zero-dependency · Local-first · MIT
       </p>
     </div>
   );
